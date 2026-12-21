@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Isabella · 13 · 12 · 2026</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Dancing Script & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configuração customizada de fontes e cores do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosaClaro: '#fff5f7',
+                        rosaSuave: '#fce4ec',
+                        rosaMedio: '#f8bbd0',
+                        creme: '#fffaf5',
+                        vinho: '#7a203e',
+                        vinhoEscuro: '#4a1525',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos gerais e animações suaves */
+        body {
+            background-color: #fff5f7;
+            color: #4a1525;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Corações flutuantes no fundo do Hero */
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Efeito Polaroid na Galeria */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 36px 12px;
+            border-radius: 6px;
+            box-shadow: 0 12px 30px rgba(122, 32, 62, 0.12);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-8px) scale(1.03) !important;
+            box-shadow: 0 20px 40px rgba(122, 32, 62, 0.2);
+            z-index: 10;
+        }
+
+        /* Animação do Modal / Lightbox */
+        .lightbox-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-card {
+            transform: scale(0.92) translateY(16px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+        }
+        .lightbox-backdrop.active .lightbox-card {
+            transform: scale(1) translateY(0);
+        }
+
+        /* ==========================================
+           ENVELOPE INTERATIVO 3D (Corrigido e Fluido)
+           ========================================== */
+        .envelope-stage {
+            perspective: 1200px;
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            transition: padding-top 0.6s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            background: #fce4ec;
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 20px 45px rgba(74, 21, 37, 0.16);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        @media (max-width: 480px) {
+            .envelope-wrapper {
+                height: 230px;
+            }
+        }
+
+        .envelope-wrapper:not(.open):hover {
+            transform: translateY(-4px);
+        }
+
+        /* Fundo interno do envelope */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: #f4c6d7;
+            border-radius: 0 0 14px 14px;
+            z-index: 1;
+        }
+
+        /* Aba superior triangular que gira em 3D */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s step-end;
+            z-index: 5;
+            filter: drop-shadow(0 4px 8px rgba(74, 21, 37, 0.1));
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.25s step-start;
+        }
+
+        /* Abas laterais e inferior (frente do envelope) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            border-radius: 0 0 14px 14px;
+            overflow: hidden;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #fce4ec;
+            clip-path: polygon(0 0, 50% 52%, 0 100%);
+            filter: drop-shadow(2px 0 4px rgba(122, 32, 62, 0.08));
+        }
+
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #f9d5e2;
+            clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+            filter: drop-shadow(-2px 0 4px rgba(122, 32, 62, 0.08));
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #f8bbd0 0%, #fce4ec 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 4;
+            border-radius: 0 0 14px 14px;
+            pointer-events: none;
+            filter: drop-shadow(0 -2px 5px rgba(122, 32, 62, 0.08));
+        }
+
+        /* Selo de coração */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: radial-gradient(circle at 30% 30%, #9b2c52, #7a203e 70%, #4a1525);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff5f7;
+            font-size: 24px;
+            box-shadow: 0 6px 15px rgba(74, 21, 37, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+            z-index: 6;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: pulseSeal 2.5s infinite;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.07); }
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0) rotate(20deg);
+            pointer-events: none;
+            animation: none;
+        }
+
+        /* Papel da carta que desliza para fora sem cortes */
+        .letter-paper {
+            position: absolute;
+            left: 5%;
+            width: 90%;
+            bottom: 12px;
+            height: 85%;
+            background: #fffaf5;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 5px 20px rgba(74, 21, 37, 0.12);
+            border: 1px solid #f4d8e0;
+            z-index: 2;
+            overflow: hidden;
+            transition: all 0.75s cubic-bezier(0.34, 1.25, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Quando aberta, a carta sai totalmente e se expande em uma caixa legível */
+        .envelope-wrapper.open .letter-paper {
+            z-index: 20;
+            bottom: auto;
+            top: 0;
+            left: -4%;
+            width: 108%;
+            height: auto;
+            min-height: 360px;
+            max-height: 540px;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            box-shadow: 0 25px 60px rgba(74, 21, 37, 0.25);
+            padding: 28px 26px;
+        }
+
+        @media (max-width: 520px) {
+            .envelope-wrapper.open .letter-paper {
+                left: 0;
+                width: 100%;
+                padding: 22px 18px;
+                max-height: 480px;
+            }
+        }
+
+        /* Container pai que cresce junto quando a carta abre (evita sobreposição/corte) */
+        .envelope-container-expand {
+            transition: min-height 0.7s ease, padding-bottom 0.7s ease;
+            min-height: 300px;
+            padding-bottom: 20px;
+        }
+
+        .envelope-container-expand.is-open {
+            min-height: 560px;
+            padding-bottom: 40px;
+        }
+
+        /* Scrollbar delicada dentro da carta */
+        .letter-paper::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-paper::-webkit-scrollbar-track {
+            background: #fff5f7;
+            border-radius: 10px;
+        }
+        .letter-paper::-webkit-scrollbar-thumb {
+            background: #f48fb1;
+            border-radius: 10px;
+        }
+
+        /* Animação dos corações da Chuva de Carinho */
+        .shower-heart {
+            position: fixed;
+            top: -40px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: showerFall linear forwards;
+        }
+
+        @keyframes showerFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Animação suave de entrada */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-rosaClaro text-vinhoEscuro antialiased selection:bg-rosaMedio selection:text-vinhoEscuro">
+
+    <!-- ==========================================
+         1. CAPA (HERO)
+         ========================================== -->
+    <header id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden bg-gradient-to-b from-rosaSuave via-rosaClaro to-creme">
+        <!-- Container para corações flutuantes sutis no fundo -->
+        <div id="floating-hearts-bg" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- Detalhe decorativo superior -->
+        <div class="relative z-10 mb-6 flex items-center gap-3 text-vinho/70">
+            <span class="h-[1px] w-10 bg-vinho/30 rounded-full"></span>
+            <span class="text-sm uppercase tracking-[0.28em] font-medium">13 · 12 · 2026</span>
+            <span class="h-[1px] w-10 bg-vinho/30 rounded-full"></span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="relative z-10 font-script text-6xl sm:text-7xl md:text-8xl text-vinho drop-shadow-sm mb-4">
+            Para Isabella
+        </h1>
+
+        <!-- Subtítulo romântico -->
+        <p class="relative z-10 max-w-xl font-serif italic text-lg sm:text-xl md:text-2xl text-vinhoEscuro/85 leading-relaxed mb-10">
+            Um pedacinho da nossa história guardado com todo o carinho do mundo, para lembrar o quanto você ilumina os meus dias.
+        </p>
+
+        <!-- Botão de navegação suave -->
+        <a href="#nossa-historia" class="relative z-10 inline-flex items-center gap-2 bg-vinho hover:bg-vinhoEscuro text-rosaClaro font-medium px-8 py-4 rounded-full shadow-lg shadow-vinho/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-sm sm:text-base">
+            <span>Entre na nossa história</span>
+            <span class="text-lg">♡</span>
+        </a>
+
+        <!-- Onda suave de transição no final do Hero -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+            <svg class="relative block w-full h-12 sm:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.11,140.83,94.17,208.18,75.26,247.33,64.26,284.56,63.26,321.39,56.44Z" fill="#fffaf5"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. NOSSA HISTÓRIA
+         ========================================== -->
+    <section id="nossa-historia" class="bg-creme py-20 sm:py-28 px-6 fade-in-section">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-vinho/70 font-semibold mb-3">Nossa História</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-vinho mb-6">Que sorte a nossa.</h2>
+            <p class="text-vinhoEscuro/80 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+                Entre tantos caminhos, encontros e desencontros que a vida prepara, o mais bonito de todos foi aquele que me trouxe até você.
+            </p>
+
+            <!-- Cartão em destaque -->
+            <div class="relative bg-white/90 backdrop-blur-sm border border-rosaMedio/60 rounded-3xl p-8 sm:p-12 shadow-xl shadow-vinho/10 text-left sm:text-center">
+                <!-- Aspas decorativas -->
+                <div class="font-serif text-6xl text-rosaMedio/80 leading-none mb-2 select-none">“</div>
+                <p class="font-serif italic text-xl sm:text-2xl text-vinhoEscuro leading-relaxed mb-6">
+                    Cada conversa nossa parece um abrigo onde o tempo desacelera. O nosso reencontro mostrou que as coisas mais bonitas não precisam de pressa — elas chegam no momento exato em que o coração está pronto para sorrir de novo.
+                </p>
+                <div class="flex items-center justify-center gap-3 text-vinho font-medium text-sm">
+                    <span class="w-8 h-[1px] bg-vinho/40"></span>
+                    <span>E caminhar ao seu lado é o meu lugar favorito</span>
+                    <span class="w-8 h-[1px] bg-vinho/40"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. GALERIA POLAROID ("NÓS DOIS.")
+         ========================================== -->
+    <section id="galeria" class="bg-gradient-to-b from-creme via-rosaClaro to-rosaSuave/60 py-20 sm:py-28 px-6 fade-in-section">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-vinho/70 font-semibold mb-3">Memórias</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-vinho mb-4">Nós dois.</h2>
+            <p class="text-vinhoEscuro/75 text-sm sm:text-base max-w-xl mx-auto mb-10">
+                Clique em qualquer polaroid para ver em tela cheia ou use o botão <strong class="text-vinho">📷 Escolher foto</strong> para colocar suas imagens reais direto do celular ou computador. Elas ficam salvas aqui automaticamente!
+            </p>
+
+            <!-- Grid dinâmico de Polaroids -->
+            <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 items-center justify-items-center px-2">
+                <!-- Os cards Polaroid são renderizados dinamicamente via JavaScript -->
+            </div>
+
+            <!-- Botão para adicionar nova foto/momento -->
+            <div class="mt-14 flex flex-wrap items-center justify-center gap-4">
+                <button id="add-photo-btn" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-vinho text-vinho hover:text-white border-2 border-vinho/80 font-medium px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-sm cursor-pointer">
+                    <span>＋</span>
+                    <span>Adicionar nova foto</span>
+                </button>
+                <button id="reset-gallery-btn" type="button" class="hidden inline-flex items-center gap-2 bg-rosaSuave hover:bg-rosaMedio/70 text-vinhoEscuro font-medium px-5 py-3 rounded-full transition-all duration-300 text-xs sm:text-sm cursor-pointer">
+                    <span>↺</span>
+                    <span>Restaurar galeria padrão</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MODAL / LIGHTBOX EM TELA CHEIA
+         ========================================== -->
+    <div id="lightbox-modal" class="lightbox-backdrop fixed inset-0 z-50 bg-vinhoEscuro/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Visualizar foto em tela cheia">
+        <!-- Botão fechar (X) -->
+        <button id="lightbox-close" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl flex items-center justify-center transition-colors cursor-pointer z-20" aria-label="Fechar foto">
+            ×
+        </button>
+
+        <!-- Botão Anterior -->
+        <button id="lightbox-prev" type="button" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl flex items-center justify-center transition-colors cursor-pointer z-20" aria-label="Foto anterior">
+            ‹
+        </button>
+
+        <!-- Card ampliado no estilo Polaroid -->
+        <div class="lightbox-card relative bg-white rounded-xl p-3 sm:p-5 pb-6 sm:pb-8 shadow-2xl max-w-lg w-full mx-auto text-center">
+            <div id="lightbox-media-container" class="w-full aspect-square sm:aspect-[4/3] rounded-lg overflow-hidden bg-rosaClaro flex flex-col items-center justify-center relative">
+                <!-- Conteúdo (imagem real ou ilustração) inserido via JS -->
+            </div>
+
+            <p id="lightbox-caption" class="font-script text-3xl sm:text-4xl text-vinho mt-4 px-2">
+                Legenda da foto
+            </p>
+            <p id="lightbox-subtitle" class="font-serif italic text-xs sm:text-sm text-vinhoEscuro/65 mt-1">
+                13 · 12 · 2026
+            </p>
+
+            <!-- Contador e ação rápida -->
+            <div class="mt-4 pt-3 border-t border-rosaMedio/40 flex items-center justify-between text-xs text-vinho/70 px-1">
+                <span id="lightbox-counter">1 / 3</span>
+                <label for="lightbox-file-input" class="inline-flex items-center gap-1.5 text-vinho font-medium hover:underline cursor-pointer">
+                    <span>📷</span>
+                    <span id="lightbox-upload-label">Trocar esta foto</span>
+                </label>
+                <input id="lightbox-file-input" type="file" accept="image/*" class="hidden">
+            </div>
+        </div>
+
+        <!-- Botão Próximo -->
+        <button id="lightbox-next" type="button" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl flex items-center justify-center transition-colors cursor-pointer z-20" aria-label="Próxima foto">
+            ›
+        </button>
+    </div>
+
+    <!-- ==========================================
+         4. SEÇÃO DA CARTINHA (ENVELOPE INTERATIVO 3D)
+         ========================================== -->
+    <section id="cartinha" class="bg-rosaClaro py-20 sm:py-28 px-6 fade-in-section">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-vinho/70 font-semibold mb-3">Uma surpresa</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-vinho mb-4">Tenho uma cartinha pra você...</h2>
+            <p id="envelope-hint" class="text-vinhoEscuro/75 text-sm sm:text-base mb-12">
+                Clique no envelope ou no botão abaixo para abrir ♡
+            </p>
+
+            <!-- Container que expande suavemente quando a carta abre -->
+            <div id="envelope-container" class="envelope-container-expand flex flex-col items-center justify-center">
+                <div class="envelope-stage">
+                    <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir ou fechar cartinha">
+                        <!-- Parte de trás -->
+                        <div class="envelope-back"></div>
+
+                        <!-- Papel da Carta -->
+                        <div class="letter-paper text-left">
+                            <div class="flex items-center justify-between border-b border-rosaMedio/50 pb-2 mb-4">
+                                <span class="font-script text-2xl sm:text-3xl text-vinho">Minha querida Isabella,</span>
+                                <span class="text-xs text-vinho/60 font-medium">13·12·2026</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm sm:text-[15px] text-vinhoEscuro/90 leading-relaxed font-sans">
+                                <p>
+                                    Escrevo essas palavras só para te lembrar de algo que eu sinto todos os dias: <strong>como eu sou grato por ter você na minha vida.</strong>
+                                </p>
+                                <p>
+                                    Você tem um jeito único de deixar tudo mais leve, mais bonito e mais colorido. Seu sorriso é daqueles que dão paz, e a sua companhia faz qualquer dia comum parecer especial.
+                                </p>
+                                <p>
+                                    Gosto de cada detalhe nosso — das risadas bobas, das conversas sinceras e do carinho que a gente constrói pouquinho a pouquinho.
+                                </p>
+                                <p>
+                                    Que essa data, <strong>13 de dezembro de 2026</strong>, seja apenas mais um capítulo lindo de uma história cheia de amor, cumplicidade e muitos sonhos realizados juntos.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-3 border-t border-rosaMedio/40 text-right">
+                                <p class="font-serif italic text-vinhoEscuro/80 text-sm">Com todo o meu carinho,</p>
+                                <p class="font-script text-2xl text-vinho mt-1">Sempre seu ♡</p>
+                            </div>
+                        </div>
+
+                        <!-- Abas laterais e inferior -->
+                        <div class="envelope-front"></div>
+                        <div class="envelope-bottom"></div>
+
+                        <!-- Aba superior que gira em 3D -->
+                        <div class="envelope-flap"></div>
+
+                        <!-- Selo de coração -->
+                        <div class="wax-seal">♥</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Abrir / Fechar cartinha -->
+            <div class="mt-6 relative z-30">
+                <button id="toggle-letter-btn" class="inline-flex items-center gap-2 bg-vinho hover:bg-vinhoEscuro text-rosaClaro font-medium px-7 py-3.5 rounded-full shadow-lg shadow-vinho/20 hover:shadow-xl transition-all duration-300 text-sm sm:text-base cursor-pointer">
+                    <span id="toggle-letter-text">Abrir cartinha ♡</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. FINAL FOFO E DECORADO (SEM PÁGINA EM BRANCO)
+         ========================================== -->
+    <section id="final" class="relative bg-gradient-to-b from-rosaClaro via-rosaSuave to-rosaMedio/40 pt-20 pb-24 px-6 text-center overflow-hidden fade-in-section">
+        <!-- Decorações delicadas em SVG -->
+        <div class="max-w-2xl mx-auto relative z-10">
+            <!-- Ícone decorativo de laço / coração com brilho -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/80 shadow-md mb-6 text-3xl animate-bounce" style="animation-duration: 3s;">
+                🎀
+            </div>
+
+            <h2 class="font-script text-5xl sm:text-6xl text-vinho mb-4">
+                E a nossa história está só começando...
+            </h2>
+            
+            <p class="text-vinhoEscuro/80 text-base sm:text-lg leading-relaxed mb-10 max-w-lg mx-auto">
+                Obrigado por ser exatamente quem você é. Quando sentir saudade ou quiser um sorriso extra, aperta o botão aqui embaixo:
+            </p>
+
+            <!-- Botão interativo de Chuva de Corações -->
+            <button id="hug-btn" class="group relative inline-flex items-center gap-3 bg-white hover:bg-vinho text-vinho hover:text-white border-2 border-vinho font-medium px-8 py-4 rounded-full shadow-lg shadow-vinho/15 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                <span>Enviar um abraço virtual</span>
+                <span class="text-xl group-hover:scale-125 transition-transform">💕</span>
+            </button>
+
+            <!-- Mensagem fofa que aparece ao clicar no abraço -->
+            <p id="hug-feedback" class="mt-5 text-sm font-medium text-vinho h-6 opacity-0 transition-opacity duration-500">
+                Abraço recebido com todo o amor do mundo! ♡
+            </p>
+
+            <!-- Pequenos detalhes fofos de encerramento -->
+            <div class="mt-10 flex items-center justify-center gap-4 text-vinho/50 text-lg select-none">
+                <span>✦</span>
+                <span>♡</span>
+                <span>✧</span>
+                <span>♡</span>
+                <span>✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RODAPÉ HARMONIOSO
+         ========================================== -->
+    <footer class="bg-vinhoEscuro text-rosaClaro/90 py-8 px-6 text-center">
+        <p class="font-serif italic text-base sm:text-lg tracking-wide mb-1">
+            Feito com todo amor para Isabella · 2026
+        </p>
+        <p class="text-xs text-rosaMedio/80 tracking-widest uppercase">
+            13 · 12 · 2026 ♡
+        </p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERATIVO
+         ========================================== -->
+    <script>
+        // 1. Criar corações flutuantes sutis no fundo do Hero
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts-bg');
+            const symbols = ['♡', '♥', '✦', '·'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart text-vinho/30';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // 1.5 Galeria Polaroid Interativa com Lightbox e localStorage
+        const GALLERY_STORAGE_KEY = 'isabella_galeria_polaroids_v1';
+
+        const defaultPhotos = [
+            {
+                id: 'foto-1',
+                title: 'Onde tudo começou',
+                subtitle: 'Nosso primeiro sorriso',
+                emoji: '✨',
+                gradient: 'from-rosaSuave via-rosaMedio/60 to-vinho/20',
+                rotation: '-rotate-3',
+                image: null
+            },
+            {
+                id: 'foto-2',
+                title: 'Meu lugar favorito',
+                subtitle: 'Momentos inesquecíveis',
+                emoji: '💌',
+                gradient: 'from-vinho/15 via-rosaSuave to-rosaMedio/70',
+                rotation: 'rotate-2 sm:-translate-y-4',
+                image: null
+            },
+            {
+                id: 'foto-3',
+                title: '13 · 12 · 2026',
+                subtitle: 'Muitos dias por vir',
+                emoji: '🌹',
+                gradient: 'from-rosaMedio/70 via-rosaClaro to-vinho/20',
+                rotation: '-rotate-2',
+                image: null
+            }
+        ];
+
+        const extraGradients = [
+            'from-rosaSuave via-creme to-rosaMedio/60',
+            'from-rosaMedio/50 via-rosaSuave to-vinho/15',
+            'from-creme via-rosaSuave to-rosaMedio/70'
+        ];
+        const extraRotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-1'];
+        const extraEmojis = ['💖', '🌸', '🦋', '🎀', '💫'];
+
+        let photos = [];
+        let currentLightboxIndex = 0;
+
+        function loadPhotos() {
+            try {
+                const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        photos = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Não foi possível ler o localStorage:', err);
+            }
+            photos = JSON.parse(JSON.stringify(defaultPhotos));
+        }
+
+        function savePhotos() {
+            try {
+                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(photos));
+            } catch (err) {
+                console.warn('Espaço do localStorage cheio ou indisponível:', err);
+            }
+            updateResetButtonVisibility();
+        }
+
+        function updateResetButtonVisibility() {
+            const resetBtn = document.getElementById('reset-gallery-btn');
+            const hasChanges = photos.length !== defaultPhotos.length || photos.some(p => p.image !== null);
+            if (hasChanges) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        function handleFileUpload(file, index) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                photos[index].image = e.target.result;
+                savePhotos();
+                renderGallery();
+                const modal = document.getElementById('lightbox-modal');
+                if (modal.classList.contains('active') && currentLightboxIndex === index) {
+                    renderLightboxContent();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('polaroid-grid');
+            grid.innerHTML = '';
+
+            photos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                card.className = `polaroid w-full max-w-[300px] ${photo.rotation} flex flex-col justify-between`;
+
+                const mediaHtml = photo.image
+                    ? `<img src="${photo.image}" alt="${photo.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">`
+                    : `<div class="w-full h-full bg-gradient-to-br ${photo.gradient} flex flex-col items-center justify-center p-4 text-vinho/80">
+                           <span class="text-5xl mb-2">${photo.emoji}</span>
+                           <span class="font-serif italic text-sm text-center">${photo.subtitle}</span>
+                       </div>`;
+
+                const restoreBtnHtml = photo.image
+                    ? `<button type="button" data-restore="${index}" class="text-[11px] text-vinho/60 hover:text-vinho underline cursor-pointer transition-colors">Restaurar</button>`
+                    : '';
+
+                card.innerHTML = `
+                    <div data-open-lightbox="${index}" class="group w-full aspect-square rounded overflow-hidden relative cursor-pointer bg-rosaClaro" title="Clique para ampliar">
+                        ${mediaHtml}
+                        <span class="absolute bottom-2 right-2 text-[10px] bg-white/80 backdrop-blur-sm text-vinho px-2 py-0.5 rounded-full shadow-sm font-medium">
+                            Foto ${index + 1}
+                        </span>
+                        <div class="absolute inset-0 bg-vinhoEscuro/0 group-hover:bg-vinhoEscuro/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 text-vinho text-xs font-medium px-3 py-1.5 rounded-full shadow">
+                                🔍 Ampliar
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="font-script text-2xl text-vinho mt-4 text-center">${photo.title}</p>
+
+                    <div class="mt-3 pt-2 border-t border-rosaMedio/40 flex items-center justify-center gap-3">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-vinho bg-rosaClaro hover:bg-rosaSuave px-3 py-1.5 rounded-full cursor-pointer transition-colors shadow-sm">
+                            <span>📷</span>
+                            <span>${photo.image ? 'Trocar foto' : 'Escolher foto'}</span>
+                            <input type="file" accept="image/*" data-upload-index="${index}" class="hidden">
+                        </label>
+                        ${restoreBtnHtml}
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            // Eventos para abrir o lightbox ao clicar na foto
+            grid.querySelectorAll('[data-open-lightbox]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const idx = Number(el.getAttribute('data-open-lightbox'));
+                    openLightbox(idx);
+                });
+            });
+
+            // Eventos de upload de foto em cada polaroid
+            grid.querySelectorAll('[data-upload-index]').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const idx = Number(input.getAttribute('data-upload-index'));
+                    const file = e.target.files[0];
+                    handleFileUpload(file, idx);
+                });
+            });
+
+            // Eventos de restaurar foto individual
+            grid.querySelectorAll('[data-restore]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-restore'));
+                    photos[idx].image = null;
+                    savePhotos();
+                    renderGallery();
+                });
+            });
+
+            updateResetButtonVisibility();
+        }
+
+        // Controle do Modal / Lightbox
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxMedia = document.getElementById('lightbox-media-container');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxSubtitle = document.getElementById('lightbox-subtitle');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxUploadLabel = document.getElementById('lightbox-upload-label');
+        const lightboxFileInput = document.getElementById('lightbox-file-input');
+
+        function renderLightboxContent() {
+            const photo = photos[currentLightboxIndex];
+            if (!photo) return;
+
+            if (photo.image) {
+                lightboxMedia.innerHTML = `<img src="${photo.image}" alt="${photo.title}" class="w-full h-full object-contain bg-rosaClaro">`;
+                lightboxUploadLabel.textContent = 'Trocar esta foto';
+            } else {
+                lightboxMedia.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-br ${photo.gradient} flex flex-col items-center justify-center p-8 text-vinho/85">
+                        <span class="text-7xl mb-4">${photo.emoji}</span>
+                        <span class="font-serif italic text-lg sm:text-xl text-center">${photo.subtitle}</span>
+                        <span class="mt-3 text-xs text-vinho/60">Clique em "Escolher esta foto" abaixo para adicionar uma imagem real ♡</span>
+                    </div>
+                `;
+                lightboxUploadLabel.textContent = 'Escolher esta foto';
+            }
+
+            lightboxCaption.textContent = photo.title;
+            lightboxSubtitle.textContent = photo.subtitle;
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${photos.length}`;
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            renderLightboxContent();
+            lightboxModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showPrevPhoto() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + photos.length) % photos.length;
+            renderLightboxContent();
+        }
+
+        function showNextPhoto() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % photos.length;
+            renderLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            showPrevPhoto();
+        });
+        document.getElementById('lightbox-next').addEventListener('click', (e) => {
+            e.stopPropagation();
+            showNextPhoto();
+        });
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        lightboxFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            handleFileUpload(file, currentLightboxIndex);
+            lightboxFileInput.value = '';
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevPhoto();
+            if (e.key === 'ArrowRight') showNextPhoto();
+        });
+
+        // Adicionar nova foto/polaroid
+        document.getElementById('add-photo-btn').addEventListener('click', () => {
+            const num = photos.length + 1;
+            const newPhoto = {
+                id: 'foto-' + Date.now(),
+                title: `Nosso momento #${num}`,
+                subtitle: 'Mais uma memória especial',
+                emoji: extraEmojis[num % extraEmojis.length],
+                gradient: extraGradients[num % extraGradients.length],
+                rotation: extraRotations[num % extraRotations.length],
+                image: null
+            };
+            photos.push(newPhoto);
+            savePhotos();
+            renderGallery();
+        });
+
+        // Restaurar galeria inteira para o padrão
+        document.getElementById('reset-gallery-btn').addEventListener('click', () => {
+            photos = JSON.parse(JSON.stringify(defaultPhotos));
+            savePhotos();
+            renderGallery();
+        });
+
+        // 2. Lógica do Envelope Interativo 3D
+        const envelope = document.getElementById('envelope');
+        const envelopeContainer = document.getElementById('envelope-container');
+        const toggleBtn = document.getElementById('toggle-letter-btn');
+        const toggleBtnText = document.getElementById('toggle-letter-text');
+        const envelopeHint = document.getElementById('envelope-hint');
+        let isLetterOpen = false;
+
+        function toggleLetter() {
+            isLetterOpen = !isLetterOpen;
+            if (isLetterOpen) {
+                envelope.classList.add('open');
+                envelopeContainer.classList.add('is-open');
+                toggleBtnText.textContent = 'Fechar cartinha';
+                envelopeHint.textContent = 'Role dentro da carta para ler tudo com calma ♡';
+            } else {
+                envelope.classList.remove('open');
+                envelopeContainer.classList.remove('is-open');
+                toggleBtnText.textContent = 'Abrir cartinha ♡';
+                envelopeHint.textContent = 'Clique no envelope ou no botão abaixo para abrir ♡';
+            }
+        }
+
+        envelope.addEventListener('click', toggleLetter);
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleLetter();
+            }
+        });
+        toggleBtn.addEventListener('click', toggleLetter);
+
+        // 3. Efeito "Abraço Virtual / Chuva de Corações"
+        const hugBtn = document.getElementById('hug-btn');
+        const hugFeedback = document.getElementById('hug-feedback');
+
+        hugBtn.addEventListener('click', () => {
+            // Mostra mensagem fofa
+            hugFeedback.classList.remove('opacity-0');
+            setTimeout(() => {
+                hugFeedback.classList.add('opacity-0');
+            }, 3800);
+
+            // Dispara chuva de corações e brilhos na tela inteira
+            const emojis = ['💖', '💕', '💗', '💓', '✨', '🌸', '♥'];
+            const total = 35;
+
+            for (let i = 0; i < total; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'shower-heart';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 20 + 18) + 'px';
+                    const duration = Math.random() * 2 + 2.5;
+                    el.style.animationDuration = duration + 's';
+                    document.body.appendChild(el);
+
+                    setTimeout(() => {
+                        el.remove();
+                    }, duration * 1000 + 200);
+                }, i * 55);
+            }
+        });
+
+        // 4. Animação suave de entrada ao rolar a página
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+            loadPhotos();
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
